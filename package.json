@@ -1,11 +1,14 @@
 {
-  "name": "x-news",
+  "name": "browsercontrol",
   "version": "0.1.0",
   "private": true,
   "type": "commonjs",
   "scripts": {
+    "start": "node openclaw_chrome_bridge.js",
     "bridge:start": "node openclaw_chrome_bridge.js",
     "bridge:smoke": "node openclaw_chrome_bridge.js --smoke",
+    "example:x": "node scrape_x_ai.js",
+    "example:x:smoke": "node scrape_x_ai.js --smoke",
     "scrape:x": "node scrape_x_ai.js",
     "smoke": "node scrape_x_ai.js --smoke"
   },

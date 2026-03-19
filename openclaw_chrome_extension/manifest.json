@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "X-News OpenClaw Bridge",
+  "name": "BrowserControl Bridge",
   "version": "0.1.0",
-  "description": "Attach to the current tab and expose CDP via a local bridge for OpenClaw.",
+  "description": "Attach/detach the current tab and expose CDP via a local bridge.",
   "action": {
     "default_title": "Attach/Detach for OpenClaw"
   },

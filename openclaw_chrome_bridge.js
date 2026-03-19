@@ -103,7 +103,7 @@ async function main() {
     if (url.pathname === "/json/version") {
       const wsUrl = makeWsUrl(req.headers.host, port, "/devtools/page/1");
       json(res, 200, {
-        Browser: "x-news-openclaw-bridge/1.0",
+        Browser: "browsercontrol-bridge/1.0",
         "Protocol-Version": "1.3",
         webSocketDebuggerUrl: wsUrl,
       });
@@ -274,7 +274,13 @@ async function main() {
     });
   });
 
-  await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, "127.0.0.1", () => {
+      server.removeListener("error", reject);
+      resolve();
+    });
+  });
   const baseUrl = `http://127.0.0.1:${port}`;
   console.log(`OK: bridge listening at ${baseUrl}`);
   console.log(`HTTP: ${baseUrl}/json/version`);
@@ -288,7 +294,12 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(err?.message || String(err));
+  const message = err?.message || String(err);
+  if (String(message).includes("EADDRINUSE")) {
+    console.error(message);
+    process.exitCode = 2;
+    return;
+  }
+  console.error(message);
   process.exitCode = 1;
 });
-

@@ -34,6 +34,28 @@ function parseArgs(argv) {
 async function resolveCdpWebSocketUrl() {
   if (process.env.CDP_WS_URL) return { wsUrl: process.env.CDP_WS_URL, headers: {} };
 
+  const bridgeHttp = (process.env.BRIDGE_HTTP || "http://127.0.0.1:18793").trim();
+  try {
+    const res = await fetch(`${bridgeHttp}/json/version`, { method: "GET" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data.webSocketDebuggerUrl === "string") {
+        return { wsUrl: data.webSocketDebuggerUrl, headers: {} };
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const res = await fetch(`${bridgeHttp}/json/list`, { method: "GET" });
+    if (res.ok) {
+      const targets = await res.json();
+      const pageTarget = Array.isArray(targets)
+        ? targets.find((t) => t && t.type === "page" && typeof t.webSocketDebuggerUrl === "string")
+        : null;
+      if (pageTarget?.webSocketDebuggerUrl) return { wsUrl: pageTarget.webSocketDebuggerUrl, headers: {} };
+    }
+  } catch (_) {}
+
   const relayCandidates = process.env.RELAY_HTTP
     ? [process.env.RELAY_HTTP]
     : ["http://127.0.0.1:18792", "http://127.0.0.1:18791"];
