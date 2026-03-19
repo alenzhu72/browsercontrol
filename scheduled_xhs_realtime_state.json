@@ -1,0 +1,39 @@
+{
+  "lastTopics": [
+    "今日 AI / OpenClaw 观察：自动化工具为什么越来越像数字同事",
+    "今日 AI / OpenClaw 观察：自动化工具为什么越来越像数字同事"
+  ],
+  "published": [
+    {
+      "time": "2026-03-18T13:07:18.484Z",
+      "title": "今日 AI / OpenClaw 观察：自动化工具为什么越来越像数字同事",
+      "meta": {
+        "fallback": true
+      }
+    },
+    {
+      "time": "2026-03-18T13:01:13.449Z",
+      "title": "今日 AI / OpenClaw 观察：自动化工具为什么越来越像数字同事",
+      "meta": {
+        "fallback": true
+      }
+    }
+  ],
+  "lastRun": "2026-03-18T13:07:18.484Z",
+  "lastResult": {
+    "ok": true,
+    "stage": "published",
+    "after": {
+      "text": "遇到问题\n创作服务平台\n狮城AI探客\n发布笔记\n首页\n笔记管理\n数据看板\n活动中心\n笔记灵感\n创作学院\n创作百科\n收起侧边栏\n上传视频\n上传图文\n写长文\n草稿箱(0)\n\n拖拽视频到此或点击上传\n\n上传视频\n\n视频大小\n\n支持时长4小时以内，\n\n最大20GB的视频文件\n\n视频格式\n\n支持常用视频格式，\n\n推荐使用mp4、mov\n\n视频分辨率\n\n超过1080P的视频用网页端上传画质更清晰",
+      "url": "https://creator.xiaohongshu.com/publish/publish?source=&published=true"
+    },
+    "title": "今日 AI / OpenClaw 观察：自动化工具为什么越来越像数字同事"
+  },
+  "lastDraft": {
+    "title": "今日 AI / OpenClaw 观察：自动化工具为什么越来越像数字同事",
+    "desc": "今天没选单一热点，而是写一个更长期的观察：为什么越来越多 AI 工具开始从聊天助手变成数字同事。#OpenClaw #AI热点",
+    "meta": {
+      "fallback": true
+    }
+  }
+}

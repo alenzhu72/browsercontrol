@@ -1,0 +1,16 @@
+{
+  "name": "x-news",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "bridge:start": "node openclaw_chrome_bridge.js",
+    "bridge:smoke": "node openclaw_chrome_bridge.js --smoke",
+    "scrape:x": "node scrape_x_ai.js",
+    "smoke": "node scrape_x_ai.js --smoke"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "ws": "^8.18.3"
+  }
+}

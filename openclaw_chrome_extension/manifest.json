@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "X-News OpenClaw Bridge",
+  "version": "0.1.0",
+  "description": "Attach to the current tab and expose CDP via a local bridge for OpenClaw.",
+  "action": {
+    "default_title": "Attach/Detach for OpenClaw"
+  },
+  "options_page": "options.html",
+  "permissions": ["debugger", "storage", "tabs"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
