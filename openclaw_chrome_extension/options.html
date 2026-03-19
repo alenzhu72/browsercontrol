@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>X-News OpenClaw Bridge</title>
+    <title>BrowserControl Bridge</title>
     <style>
       body {
         font: 14px/1.4 -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif;
@@ -27,10 +27,18 @@
         margin-top: 10px;
         min-height: 18px;
       }
+      pre {
+        white-space: pre-wrap;
+        background: #111827;
+        color: #E5E7EB;
+        padding: 10px;
+        border-radius: 8px;
+        overflow: auto;
+      }
     </style>
   </head>
   <body>
-    <h2>X-News OpenClaw Bridge</h2>
+    <h2>BrowserControl Bridge</h2>
 
     <label for="bridgeHttp">Bridge HTTP（默认 http://127.0.0.1:18793）</label>
     <input id="bridgeHttp" placeholder="http://127.0.0.1:18793" />
@@ -40,6 +48,11 @@
 
     <button id="save">Save</button>
     <div id="status"></div>
+
+    <h3>Debug</h3>
+    <button id="refreshDebug">Refresh</button>
+    <button id="openJson">Open /json</button>
+    <pre id="debug"></pre>
 
     <script src="options.js"></script>
   </body>

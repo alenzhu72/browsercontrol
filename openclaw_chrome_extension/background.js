@@ -77,6 +77,14 @@ let current = {
   settings: null,
 };
 
+let debugState = {
+  lastError: "",
+  lastWsClose: null,
+  lastReady: { title: "", url: "" },
+  lastAttachAtMs: 0,
+  lastDetachAtMs: 0,
+};
+
 async function detachIfNeeded() {
   if (current.ws) {
     try {
@@ -90,6 +98,7 @@ async function detachIfNeeded() {
     } catch (_) {}
   }
   current = { tabId: null, ws: null, attached: false, settings: null };
+  debugState.lastDetachAtMs = Date.now();
   await clearState();
   await setBadgeOff();
 }
@@ -109,7 +118,13 @@ async function connectBridge(tab) {
     ws.addEventListener("error", () => reject(new Error("bridge websocket error")), { once: true });
   });
 
-  ws.addEventListener("close", async () => {
+  ws.addEventListener("close", async (ev) => {
+    debugState.lastWsClose = {
+      code: typeof ev?.code === "number" ? ev.code : null,
+      reason: typeof ev?.reason === "string" ? ev.reason : "",
+      wasClean: typeof ev?.wasClean === "boolean" ? ev.wasClean : null,
+      atMs: Date.now(),
+    };
     if (!current.attached) return;
     await setBadgeErr();
     await detachIfNeeded();
@@ -136,6 +151,7 @@ async function connectBridge(tab) {
 
   const title = tab && typeof tab.title === "string" ? tab.title : "";
   const tabUrl = tab && typeof tab.url === "string" ? tab.url : "";
+  debugState.lastReady = { title, url: tabUrl };
   ws.send(
     JSON.stringify({
       type: "ready",
@@ -176,7 +192,10 @@ chrome.action.onClicked.addListener(async (tab) => {
     await chrome.debugger.attach({ tabId: tab.id }, "1.3");
     current.attached = true;
     await setState({ attached: true, tabId: tab.id });
+    debugState.lastAttachAtMs = Date.now();
+    debugState.lastError = "";
   } catch (_) {
+    debugState.lastError = "chrome.debugger.attach failed";
     await setBadgeErr();
     await detachIfNeeded();
     return;
@@ -192,6 +211,7 @@ chrome.action.onClicked.addListener(async (tab) => {
     }
   }
 
+  debugState.lastError = "connectBridge failed";
   await setBadgeErr();
   await detachIfNeeded();
 });
@@ -223,6 +243,42 @@ chrome.runtime.onStartup.addListener(async () => {
   } catch (_) {
     await setBadgeOff();
   }
+});
+
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (!msg || msg.type !== "getDebugStatus") return;
+  Promise.resolve()
+    .then(async () => {
+      const settings = await getSettings();
+      const ws = current.ws;
+      const wsState =
+        ws && typeof ws.readyState === "number"
+          ? ws.readyState === WebSocket.CONNECTING
+            ? "CONNECTING"
+            : ws.readyState === WebSocket.OPEN
+              ? "OPEN"
+              : ws.readyState === WebSocket.CLOSING
+                ? "CLOSING"
+                : "CLOSED"
+          : "NONE";
+
+      return {
+        nowMs: Date.now(),
+        attached: current.attached,
+        tabId: current.tabId,
+        wsState,
+        bridgeHttp: settings.bridgeHttp,
+        tokenSet: Boolean(settings.token),
+        lastError: debugState.lastError,
+        lastWsClose: debugState.lastWsClose,
+        lastReady: debugState.lastReady,
+        lastAttachAtMs: debugState.lastAttachAtMs,
+        lastDetachAtMs: debugState.lastDetachAtMs,
+      };
+    })
+    .then((data) => sendResponse(data))
+    .catch((err) => sendResponse({ error: err?.message || String(err) }));
+  return true;
 });
 
 setBadgeOff().catch(() => {});

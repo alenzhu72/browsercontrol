@@ -100,6 +100,22 @@ async function main() {
       return;
     }
 
+    if (url.pathname === "/status") {
+      json(res, 200, {
+        nowMs: Date.now(),
+        extensionConnected: Boolean(state.extension && state.extension.readyState === state.extension.OPEN),
+        attached: {
+          tabId: state.attached.tabId,
+          title: state.attached.title,
+          url: state.attached.url,
+        },
+        clients: {
+          count: state.clients.size,
+        },
+      });
+      return;
+    }
+
     if (url.pathname === "/json/version") {
       const wsUrl = makeWsUrl(req.headers.host, port, "/devtools/page/1");
       json(res, 200, {
@@ -110,7 +126,7 @@ async function main() {
       return;
     }
 
-    if (url.pathname === "/json/list") {
+    if (url.pathname === "/json" || url.pathname === "/json/list") {
       const wsUrl = makeWsUrl(req.headers.host, port, "/devtools/page/1");
       json(res, 200, [
         {
